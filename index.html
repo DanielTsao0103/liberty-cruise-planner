@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0WvEsAFIaObFS67ZNmYLkd2AToftjJnxlkOi9QgbUck='; style-src 'sha256-rUnwpMRE2KuVgbDqwTf/KhiTzz3xAaMqzsSZvP/Y3Z8='; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UDCNbWuhHHfON+Yl7YgDly8inzK2qrqWNOdB0Hpqd5o='; style-src 'sha256-tJ/CcJYMTjZdQFo72ARSWsS3ixdLIWMFrM3zKCgfw6o='; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>My Cruise Planner · Liberty of the Seas</title>
 <style>:root{--ink:#141a26;--blue:#064bc7;--line:#dce0e7;--sub:#505965;--tint:#eef5ff;--navy:#07226b;--pink:#ba1558;--yellow:#ffbf0c}
@@ -177,6 +178,90 @@ footer .row{gap:5px 14px}}
 .deviceRow{border-top:1px solid var(--line);padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .deviceRow button{padding-inline:6px}
 .danger{color:#ae2245}
+
+/* Keep the text and its surface together, including in browsers using dark controls. */
+:root{color-scheme:light;--ink:#101f37;--sub:#35465e;--blue:#0742ab;--pink:#a60d48}
+html,body,article,.copy,.day,dialog,dialog[open],dialog #inside,dialog .pad,dialog form{background-color:#fff;color:#101f37}
+article{overflow:visible;min-width:0}
+.copy{border-radius:0 0 7px 7px;gap:9px}
+.copy p,.day p{color:#263951;font-weight:450;line-height:1.55}
+.copy .meta{font-size:15px;color:#344965;font-weight:550}
+.titleOpener{padding:0;text-align:left;display:block;color:#092957;font:inherit;line-height:1.25;letter-spacing:inherit;width:100%}
+.titleOpener:hover{background:none;color:#0641aa;text-decoration:underline}
+.end{border-top:1px solid #d8e2f1;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.end button:first-child{justify-self:start;text-align:left}
+.end .add{font-size:15px;min-height:44px}
+.end .direct,.end .missing{grid-column:1/-1;grid-row:2;padding:6px 0;margin:0;justify-self:start;line-height:1.4;font-size:15px;min-height:36px}
+.end .direct,.destinations .direct{font-weight:650;text-decoration:none}
+.direct:hover{text-decoration:underline!important;text-underline-offset:3px}
+.outIcon{display:inline-block;vertical-align:middle;margin-left:6px;flex-shrink:0}
+.missing,.partial{display:block;background:#fff5dc;color:#683800;padding:10px 13px;font-size:15px;line-height:1.5;border-radius:6px;font-weight:550}
+.end .missing,.entry .missing,.event .missing,#tourlist .missing{background:none;color:#713d08}
+.entry .missing,.event .missing{font-size:14px;padding:4px 0}
+.subFlag{color:#733608;font-size:14px;line-height:1.45;display:block;margin:0}
+dialog{color-scheme:light;width:min(94vw,584px);max-height:min(92vh,940px);max-height:min(92dvh,940px);padding:0;border-radius:14px;box-shadow:0 22px 85px #00133155;isolation:isolate;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(6,21,46,.63)}
+#modal[open]{overflow:hidden;display:flex;flex-direction:column}
+#inside{overflow:auto;overscroll-behavior:contain;scroll-padding:74px 0 14px}
+#close{position:absolute;z-index:3;top:10px;right:12px;background:#fff;color:#0c2f61;border:1px solid #becde4;width:44px;height:44px;box-shadow:0 2px 9px #041a4526}
+#close:hover{background:#eaf2ff}
+dialog img{height:clamp(114px,21vh,202px);object-fit:cover}
+dialog .pad{padding:24px;gap:13px;line-height:1.52;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
+dialog .pad h2{font-size:clamp(23px,4vw,29px);letter-spacing:-.025em;color:#092857;line-height:1.2;padding-right:40px;text-wrap:pretty}
+dialog .pad .activityTitle{padding-right:0}
+dialog .pad .activityHeader{display:grid;gap:6px}
+dialog .pad .meta{color:#314560;font-size:15px;line-height:1.45;font-weight:560}
+dialog .pad p,dialog .pad .description{color:#1b304b;font-size:16px;font-weight:450;line-height:1.58;margin:0}
+dialog .pad .description{text-wrap:pretty;font-size:17px}
+dialog .pad .tag{font-size:15px;color:#003d8b;background:#eaf3ff;padding:5px 10px;line-height:1.45;border-radius:5px;width:fit-content}
+dialog .pad .tag.paid{color:#8c0939;background:#ffedf4}
+dialog .pad .hint,dialog .pad small,dialog .pad .fine,dialog #localSettings small{color:#384b67;font-size:14px;font-weight:450;line-height:1.5}
+dialog label{color:#102844;font-size:15px;font-weight:650;gap:6px}
+input,select,textarea,option{color-scheme:light;background-color:white;color:#10233f;border-color:#7185a0;opacity:1;min-height:44px;font-size:16px}
+:is(input,textarea,select)::placeholder{color:#4b607b;opacity:1}
+dialog input,dialog select,dialog textarea{font-family:inherit;color:#10233f;-webkit-text-fill-color:currentColor;border-radius:6px;line-height:1.45}
+dialog textarea::placeholder,dialog input::placeholder{-webkit-text-fill-color:#4b607b}
+dialog .primary,.add{background:#054ab8;color:white;min-height:46px;font-size:16px;font-weight:700;border-radius:6px}
+dialog .primary:hover,.add:hover{background:#003685}
+dialog .danger{color:#97213b}
+dialog .pad form{gap:16px;margin-top:2px}
+#editor{border-top:1px solid #ccd9e9;padding-top:17px}
+#editor h3{color:#0b2b59;font-size:19px;margin-bottom:-4px}
+dialog .resources{display:grid;gap:9px;min-width:0}
+.resources .destinations{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+dialog .destinations a,dialog .reserve{color:#073b91;background:#eef5ff;border:1px solid #c8d9f2;text-align:left;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;border-radius:6px;padding:10px 13px;margin:0;line-height:1.45}
+dialog .destinations a:hover,dialog .reserve:hover{background:#daeaff}
+dialog .resources summary{padding:9px 0;min-height:40px;font-weight:620;color:#073d94;font-size:15px}
+dialog .resources details{min-width:0}
+dialog .resources .reserve{width:100%;margin-top:6px;background:#fff}
+.resources .heading{color:#092857;font-weight:680;font-size:15px}
+dialog .credit{margin-top:0}
+dialog .credit a{font-size:14px;margin:0;color:#354f71}
+#directory .pad{padding-block:6px 14px}
+#tourlist .offer{padding:9px 0;gap:15px}
+#tourlist .offer button{font-size:15px;color:#112e54;padding:8px 0;gap:10px}
+#tourlist .offer a{font-size:15px;margin:0;white-space:nowrap}
+#tourlist .offer small{color:#344966}
+#tourlist .offer strong{color:#9f114b}
+#directory summary{background:#eff5ff;border-radius:9px;padding:15px;color:#063c91}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #0060cd;outline-offset:2px;box-shadow:0 0 0 2px white}
+@media(max-width:620px){
+ dialog{width:calc(100% - 20px);max-height:94dvh;border-radius:12px}
+ dialog .pad{padding:19px 17px 22px;gap:12px}
+ dialog img{height:clamp(102px,18dvh,170px)}
+ dialog .pad .activityTitle{padding-right:32px}
+ dialog .pad .description{font-size:16px;line-height:1.6}
+ dialog .pad .meta,dialog .pad .tag{font-size:15px}
+ dialog .fields{grid-template-columns:minmax(0,1fr);gap:13px}
+ #tourlist .offer{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ #tourlist .offer a{justify-self:start;padding:8px 0}
+ #directory .pad{padding:10px}
+ #directory input{width:100%}
+ #editor .primary{min-height:48px}
+ .copy .meta{font-size:14px}
+ .end .direct{min-height:40px}
+}
+@media(forced-colors:active){dialog,.destinations a,.tag,.primary,.add,.reserve{border:1px solid CanvasText}a.direct{text-decoration:underline}}
 </style>
 </head>
 <body><noscript>Enable JavaScript to use the itinerary planner.</noscript>
@@ -197,7 +282,7 @@ footer .row{gap:5px 14px}}
 <main class="wrap">
 <section id="tripstrip" aria-label="Itinerary by day"></section>
 <section id="browse">
-<div class="row sectionHeading"><h2 id="categoryHeading">Top picks</h2><button id="connect">Set up Royal links</button></div>
+<div class="row sectionHeading"><h2 id="categoryHeading">Top picks</h2><button id="connect">Optional booking setup</button></div>
 <div class="row tools"><div id="filters" role="group" aria-label="Price filter"></div><select id="type" aria-label="Filter category"></select></div>
 <p id="intro"></p><details id="directory" hidden></details><section id="grid"></section>
 </section>
@@ -207,7 +292,7 @@ footer .row{gap:5px 14px}}
 <dialog id="modal"><button id="close" aria-label="Close dialog">×</button><div id="inside"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <dialog id="connectBox" aria-labelledby="connectTitle"><div class="pad">
-<h2 id="connectTitle">Royal Caribbean links</h2>
+<h2 id="connectTitle">Optional booking setup</h2>
 <p id="statusNumber"></p>
 <form id="linkForm">
 <label>Reservation number<input type="password" inputmode="numeric" id="reservation" autocomplete="off" data-1p-ignore data-lpignore="true" pattern="[0-9]{6,10}" required maxlength="10" placeholder="From your check-in email"></label>
@@ -271,7 +356,7 @@ function makePDF(includeNotes=false){
  if(y+r.h>729){end();start();heading(true)}
  txt(46,y+15,clock(r.v.time),10,2,teal)
  let t=y+15
- let targets=pagesForPDF(r.v);
+ let targets=primaryFor(r.v.id,r.v);
  if(targets){
  const url=destination(targets)
  if(url)annotations.push('<< /Type /Annot /Subtype /Link /Rect [117 '+(792-t-13*(r.title.length-1)-4)+' 454 '+(792-t+11)+'] /Border [0 0 0] /A << /S /URI /URI ('+str(url)+') >> >>')
@@ -288,7 +373,7 @@ function makePDF(includeNotes=false){
  let obj=['','<< /Type /Catalog /Pages 2 0 R >>','',...['Helvetica','Helvetica-Bold','Helvetica-Bold'].map(name=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+name+' /Encoding /WinAnsiEncoding >>')]
  pages.forEach((p,i)=>{
  s=p;rect(36,745,540,1,pale)
- txt(38,760,'Blue activity titles open public pages. Open booking links in your planner. Confirm times with Royal.',9,1,slate)
+ txt(38,760,'Blue titles open official or provider pages. Check showtimes and reservations with Royal.',9,1,slate)
  txt(38,774,'Times use the ship clock. Prices are estimates in USD. Allow extra time to return from shore.',9,1,slate)
  txt(536,766,(i+1)+' / '+pages.length,10,2,teal)
  obj.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Annots ['+pageLinks[i].join(' ')+'] /Contents '+(7+i*2)+' 0 R >>','<< /Length '+s.length+' >>\nstream\n'+s+'endstream')
@@ -404,10 +489,10 @@ const extras=Object.fromEntries(allTours.filter(a=>a.id.startsWith('tour')).map(
 function directory(){
  let el=$('directory');el.hidden=section!==2||filter===1
  if(el.hidden)return;
- el.innerHTML='<summary>Compare all '+allTours.length+' Mexico excursions from Royal Caribbean</summary><div class="pad"><p class="hint">Starting prices seen December 27, ordered lowest first. Some packages are priced per rental. Check Royal for availability, child prices and exact times.</p><input id="query" type="search" placeholder="Search tours by name" aria-label="Search tours"><div id="tourlist"></div></div>';
+ el.innerHTML='<summary>Search all '+allTours.length+' Mexico excursions</summary><div class="pad"><p class="hint">Open “Tour on Royal” for official details without a reservation number. Starting prices from December 27, lowest first. Some packages are priced per rental. Check Royal for availability, child prices and exact times.</p><input id="query" type="search" placeholder="Search tours by name" aria-label="Search tours"><div id="tourlist"></div></div>';
  function drawTours(){
  let q=$('query').value.toLowerCase().trim()
- $('tourlist').innerHTML=allTours.filter(a=>(category==='All'||category===days[a.day][1])&&a.title.toLowerCase().includes(q)).sort((a,b)=>a.rate-b.rate).map(a=>'<div class="offer"><button data-info="'+a.id+'"><span>'+esc(a.title)+'<small>'+days[a.day][1]+'</small></span><strong>'+a.cost+'</strong></button>'+jumpLink(pages[a.id][0],'View on Royal')+'</div>').join('')||'No tours match your search.'
+ $('tourlist').innerHTML=allTours.filter(a=>(category==='All'||category===days[a.day][1])&&a.title.toLowerCase().includes(q)).sort((a,b)=>a.rate-b.rate).map(a=>'<div class="offer"><button data-info="'+a.id+'"><span>'+esc(a.title)+'<small>'+days[a.day][1]+'</small></span><strong>'+a.cost+'</strong></button>'+jumpLink(pages[a.id][0],'Tour on Royal')+'</div>').join('')||'No tours match your search.'
  }
  $('query').oninput=drawTours;drawTours()
 }
@@ -490,48 +575,48 @@ const onShip={
  '1-1':[venue(174,'Main Dining Room')],
  '1-2':room,'1-3':[venue(177,'El Loco Fresh')],'1-4':[venue(174,'Main Dining Room')],
  '1-5':[venue(180,'Windjammer')],'1-6':mdr,
- '1-7':[external('Premium entrée prices',refs.prices[0]+'#:~:text=Maine%20Lobster%20Tail'),...mdr],
+ '1-7':[external('Premium selections · sample menu (PDF)',mdr[1].url),mdr[0]],
  '1-8':[venue(185,'Café Promenade')],'1-9':[venue(187,'Sorrento’s Pizza')],
  '1-10':[external('Sprinkles',rcRoot+'cruise-dining/sprinkles-ice-cream')],
- '1-11':[dining('LB_TEPPDINNER','Hibachi dinner'),venue(175,'Teppanyaki menu')],
+ '1-11':[dining('LB_TEPPDINNER','Hibachi dinner'),venue(175,'Izumi Teppanyaki')],
  '1-12':[dining('LB_GIOVDINNER','Giovanni’s Table dinner'),venue(186,'Giovanni’s Table')],
  '1-13':[dining('LB_CHOPDINNER','Chops Grille dinner'),venue(182,'Chops Grille')],
  '1-14':[venue(181,'Johnny Rockets')],
  '1-15':[dining('LB_CHEFDINNER','Chef’s Table dinner'),venue(179,'Chef’s Table')],
- '1-16':[venue(184,'Cupcake Cupboard'),external('Ice Cream Parlour on Liberty',refs.food[0]+'#:~:text=Ice%20Cream%20Parlour')],
+ '1-16':[venue(184,'Cupcake Cupboard')],
  '1-17':room,
  '1-18':[external('Included drinks',refs.fare[0]+'#:~:text=ice%20water'),external('Included coffee',rcRoot+'faq/questions/is-the-coffee-included-in-the-price-of-my-cruise')],
- '1-19':[venue(176,'Starbucks'),...drinks],
+ '1-19':[external('Beverages and packages',rcRoot+'booked/beverage-packages'),venue(176,'Starbucks'),...drinks],
  '1-20':[dining('Y7OE','Unlimited Dining Package')],
  '1-21':[dining('Y8ED','Chops Grille + Your Choice')],
  '1-22':[dining('LB_IZUMDINNER','Izumi dinner')],
- '1-23':[dining('LB_TORYLUNCH','Taste of Royal lunch')],
+ '1-23':[dining('LB_TORYLUNCH','Taste of Royal lunch'),external('Taste of Royal menu (PDF)',rcRoot+'media-assets/pmc/content/dam/menus/en/torylunch/TORYLUNCH.pdf')],
  '1-24':[dining('3188','Sip. Tour. Brunch.'),venue(152,'Brunch details')],
- '1-25':drinks,
+ '1-25':[external('Compare drink packages',rcRoot+'booked/beverage-packages'),...drinks],
  '2-0':[mapDeck,external('Costa Maya port',rcRoot+'cruise-to/puerto-costa-maya-mexico'),external('Cozumel port',rcRoot+'usa/en/cruise-to/cozumel-mexico')],
- '2-1':[external('SkyReef shore snorkeling',refs.sky[0]),external('SkyReef taxi fare',refs.cab[0]+'#:~:text=Playa%20Corona')],
- '2-2':[external('San Miguel walking route',refs.walk[0]),external('Island Museum admission','https://cozumelparks.com/cozumel-island-museum/island-museum-ticket')],
+ '2-1':[external('SkyReef shore snorkeling',refs.sky[0])],
+ '2-2':[external('Island Museum admission','https://cozumelparks.com/cozumel-island-museum/island-museum-ticket'),external('Independent walking guide · unofficial',refs.walk[0])],
  '2-3':[external('Glass-bottom boat tour',refs.boat[0])],
  '2-4':[external('KaoKao factory workshop',refs.cocoa[0])],
  '2-6':[external('Mahahual reef tour',refs.maha[0])],
  '2-7':[external('Chacchoben with The Native Choice',refs.maya[0])],
  '3-0':[venue(137,'Tidal Wave')],'3-1':[venue(128,'Typhoon and Cyclone')],'3-2':[venue(129,'FlowRider')],
- '3-3':[sport('2891','Group lesson'),sport('2892','Private lesson'),sport('2893','Private session without instructor')],
+ '3-3':[sport('2891','Group lesson'),sport('2892','Private lesson'),sport('2893','Private session without instructor'),external('Lesson overview',rcRoot+'faq/questions/what-is-included-in-a-flowrider-lesson')],
  '3-4':[venue(161,'Pools'),venue(172,'Whirlpools'),venue(132,'Pool deck')],
  '3-5':[venue(143,'Solarium')],'3-6':[venue(145,'Splashaway Bay')],
  '3-7':[sport('3167','Sea-day casita'),sport('3169','Port-day casita')],
  '3-8':[venue(139,'Sports court'),venue(130,'Pickleball')],
  '3-9':[venue(162,'Climbing wall')],'3-10':[venue(149,'Mini golf')],'3-11':[venue(150,'Open ice skating')],
- '3-12':[venue(138,'Table tennis'),venue(112,'Fitness center'),external('Gym and running track',rcRoot+'faq/questions/is-there-a-fitness-center-onboard'),mapDeck],
+ '3-12':[venue(138,'Table tennis'),venue(112,'Fitness center'),external('Gym FAQ',rcRoot+'faq/questions/is-there-a-fitness-center-onboard')],
  '3-13':[spa('1093153','Three-class pass'),spa('1093151','Unlimited classes'),spa('1002410','Personal training'),venue(154,'Fitness classes')],
  '3-14':[sport('Y4UJ','Intro to pickleball'),venue(130,'Included pickleball')],
- '4-0':[external('Boots and Blades preview','https://www.youtube.com/watch?v=p6Z8_yYS1sw'),venue(117,'Ice skating shows'),external('Boots and Blades review',refs.ice[0]+'#:~:text=Liberty%20has%20a%20new%20country-themed%20ice%20skating%20show')],
+ '4-0':[venue(117,'Royal’s ice shows overview'),external('Unofficial video preview · YouTube','https://www.youtube.com/watch?v=p6Z8_yYS1sw')],
  '4-1':[venue(115,'Saturday Night Fever')],'4-2':[venue(118,'In the Air')],
  '4-3':[venue(113,'Guest entertainers and comedy'),venue(114,'Live orchestra')],
  '4-4':[venue(122,'Piano sing-alongs'),venue(126,'Latin dance classes'),venue(147,'Live bands'),venue(190,'Boleros'),venue(193,'Schooner Bar')],
  '4-5':[venue(120,'Silent party'),venue(121,'’70s disco'),venue(156,'Club DJs')],
- '4-6':[venue(163,'On Air karaoke'),venue(146,'Game shows'),venue(160,'Outdoor movies'),external('Trivia and quizzes',refs.shows[0]+'#:~:text=quizzes')],
- '4-7':[sport('YO9Z','EscapeU: Art Studio'),venue(131,'Escape room details')],
+ '4-6':[venue(163,'On Air karaoke'),venue(146,'Game shows'),venue(160,'Outdoor movies')],
+ '4-7':[sport('YO9Z','EscapeU · Art Studio')],
  '5-0':[costs],'5-1':[costs],
  '5-2':[scheduled,external('Using the app without internet',refs.app[0])],
  '5-3':[shop('internet','33S1','VOOM internet')],
@@ -539,7 +624,7 @@ const onShip={
  '5-5':[venue(112,'Vitality Spa'),spa('1002479','Swedish massage'),spa('1096338','Manicure and pedicure'),external('Laundry service',rcRoot+'faq/questions/onboard-laundry-guest-services'),shop('photoPackage','33PK','5 photographs'),shop('photoPackage','33PL','10 photographs'),shop('photoPackage','33PO','20 photographs'),shop('photoPackage','33PM','50 photographs'),shop('photoPackage','33PS','Portrait studio'),venue(144,'Shops')],
  '5-6':[...tours,venue(123,'Sushi class'),venue(124,'Cupcake class'),bev('Y78K','Women of Wine tasting'),bev('Y78R','Caribbean tasting'),dining('3188','Sip. Tour. Brunch.')],
  '5-7':[venue(169,'Adventure Ocean'),venue(136,'Teen lounge')],
- '5-8':[venue(168,'Babies and tots'),venue(170,'Arcade'),external('Evening childcare',rcRoot+'int/en/faq/questions/onboard-children-sitter-customer-service')],
+ '5-8':[venue(168,'Babies and tots'),venue(170,'Arcade'),external('Late Night Party Zone · FAQ',rcRoot+'int/en/faq/questions/onboard-children-sitter-customer-service')],
  '5-9':tours,'5-10':[shop('internet','33K7','The Key')]
 };
 Object.assign(pages,onShip);
@@ -566,9 +651,15 @@ function decode(v){
 const data=()=>JSON.stringify({trip:key,items});
 function persist(){render();requestSave()}
 function toast(s){clearTimeout(timer);$('toast').hidden=false;$('toast').innerHTML=s;timer=setTimeout(()=>$('toast').hidden=true,5200)}
-function dialog(s){$('inside').innerHTML=s;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+function dialog(s){
+ $('inside').innerHTML=s;
+ if(!$('modal').open)$('modal').showModal();
+ $('inside').scrollTop=0;$('modal').scrollTop=0;
+ const heading=$('inside').querySelector('h2');
+ if(heading){heading.id='dialogName';$('modal').setAttribute('aria-labelledby','dialogName')}
+}
 $('close').onclick=()=>$('modal').close();
-$('modal').onclick=e=>{if(e.target===$('modal')&&e.clientX<$('modal').getBoundingClientRect().left)$('modal').close()}
+$('modal').onclick=e=>{if(e.target!==$('modal'))return;const q=e.target.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)$('modal').close()}
 $('facts').onclick=()=>dialog('<div class="pad"><h2>Your sailing</h2>'+[
  ['Galveston · January 18–23','Liberty of the Seas, five nights. Sail Monday at 4 PM. Return Saturday at 7 AM. Confirm your terminal arrival on your boarding pass.'+tripLine()+''],
  ['Daily gratuities','Check your booking or set your prepaid status in Trip settings. Purchases such as specialty dining may carry their own service charges.'],
@@ -589,7 +680,7 @@ function browse(){
  $('intro').textContent=sections[section][2];
  $('grid').innerHTML=rows.filter(x=>(category==='All'||group(x).includes(category))&&(!filter||(x.cost?2:1)===filter)).map(x=>{
  let n=items.filter(v=>v.id===x.id).length;
- return '<article><button class="pic" data-info="'+x.id+'" aria-label="View '+esc(x.title)+'"><img loading="lazy" src="'+pictures[x.pic]+'" alt="">'+(n?'<span class="savedFlag">✓ IN MY ITINERARY</span>':'')+'</button><div class="copy"><div class="meta">'+esc(x.meta)+'</div><h3>'+esc(x.title)+'</h3>'+cardPrice(x)+'<p>'+esc(x.text)+'</p><div class="row end"><button data-info="'+x.id+'">Details</button>'+mainLink(x)+'<button class="add" data-add="'+x.id+'">'+(n?'✓ Added · '+n:'+ Add to trip')+'</button></div></div></article>'
+ return '<article><button class="pic" data-info="'+x.id+'" aria-label="View '+esc(x.title)+'"><img loading="lazy" src="'+pictures[x.pic]+'" alt="">'+(n?'<span class="savedFlag">✓ IN MY ITINERARY</span>':'')+'</button><div class="copy"><div class="meta">'+esc(x.meta)+'</div><h3><button type="button" class="titleOpener" data-info="'+x.id+'">'+esc(x.title)+'</button></h3>'+cardPrice(x)+'<p>'+esc(x.text)+'</p>'+(partials[x.id]?'<span class="subFlag">Some links unverified · See details</span>':'')+'<div class="row end"><button data-info="'+x.id+'" aria-label="Details for '+esc(x.title)+'">Details</button>'+mainLink(x)+'<button class="add" data-add="'+x.id+'">'+(n?'+ Add again':'+ Add to trip')+'</button></div></div></article>'
  }).join('')||'<p>No matches. Try All prices or another category.</p>'
 }
 function render(){
@@ -621,16 +712,17 @@ function edit(id,old=null,day=null,info=false,preferred=''){
  let x=id==='own'?null:catalog[id]||extras[id],choices=x?x.days:dates;
  let day0=old?.day??day??(choices.includes(1)?1:choices[0]);
  const previous=items.filter(v=>v.id===id);
- let top=x?'<img src="'+pictures[x.pic]+'" alt="'+esc(x.title)+'"><div class="pad"><div>'+tag(x)+'</div><h2>'+esc(x.title)+'</h2><div class="meta">'+esc(x.meta)+'</div><p>'+esc(x.text)+'</p>'+activityLinks(x)+'':'<div class="pad"><h2>Custom stop</h2>';
+ let top=x?'<img src="'+pictures[x.pic]+'" alt="'+esc(x.title)+'"><div class="pad"><div class="activityHeader">'+tag(x)+'<h2 class="activityTitle">'+esc(x.title)+'</h2><div class="meta">'+esc(x.meta)+'</div></div><p class="description">'+esc(x.text)+'</p>'+activityLinks(x,old||{day:day0}):'<div class="pad"><h2>Custom stop</h2>';
  if(x&&previous.length&&!old)top+='<div class="hint">Already in your itinerary '+previous.map(v=>'<button class="text" data-edit="'+v.uid+'">'+date(v.day)+' · '+clock(v.time)+'</button>').join(' ')+'</div>';
- dialog(top+'<form id="editor">'+(!x?'<label>Activity<input required id="title" maxlength="70" placeholder="Meet at the pool" value="'+esc(old?.title||'')+'"></label><label>Extra cost, if any<input id="fee" maxlength="35" placeholder="Included" value="'+esc(old?.fee||'')+'"></label>':'')+'<div class="fields"><label>Day<select id="daypick">'+choices.map(i=>'<option value="'+i+'" '+(i===day0?'selected':'')+'>'+dayname(i)+'</option>').join('')+'</select></label><label>Ship time (optional)<input type="time" id="when" value="'+(old?.time??(x?.time||preferred))+'"></label></div><label>Notes<textarea rows="2" maxlength="350" id="note" placeholder="Meeting point, what to bring…">'+esc(old?.note||'')+'</textarea></label><div id="warning" hidden class="warn"></div><button class="primary">'+(old?'Save changes':previous.length&&x?'Add another time':'Add to itinerary')+'</button><small class="hint">Stored in this browser. Confirm times and bookings separately.</small></form></div>');
+ dialog(top+'<form id="editor">'+(x?'<h3>'+(old?'Edit this stop':'Plan your visit')+'</h3>':'')+(!x?'<label>Activity<input required id="title" maxlength="70" placeholder="Meet at the pool" value="'+esc(old?.title||'')+'"></label><label>Extra cost, if any<input id="fee" maxlength="35" placeholder="Included" value="'+esc(old?.fee||'')+'"></label>':'')+'<div class="fields"><label>Day<select id="daypick">'+choices.map(i=>'<option value="'+i+'" '+(i===day0?'selected':'')+'>'+dayname(i)+'</option>').join('')+'</select></label><label>Ship time (optional)<input type="time" id="when" value="'+(old?.time??(x?.time||preferred))+'"></label></div><label>Notes<textarea rows="2" maxlength="350" id="note" placeholder="Meeting point, what to bring…">'+esc(old?.note||'')+'</textarea></label><div id="warning" hidden class="warn"></div><button class="primary">'+(old?'Save changes':previous.length&&x?'Add another time':'Add to itinerary')+'</button><small class="hint">Saved in this browser only. Confirm bookings separately.</small></form>'+(x&&credits[x.pic]?'<div class="credit">'+link(credits[x.pic],'Photo credit')+'</div>':'')+'</div>');
  let val=()=>({id,uid:old?.uid||uid(),day:+$('daypick').value,time:$('when').value,note:$('note').value.trim(),title:$('title')?.value.trim(),fee:$('fee')?.value.trim()});
  let validate=()=>{let v=val(),w=check(v);$('warning').hidden=!w;$('warning').textContent=w};
  validate();$('editor').oninput=validate;
+ if(id==='3-7')$('daypick').onchange=()=>{const box=$('inside').querySelector('.resources');if(box)box.outerHTML=activityLinks(x,{day:+$('daypick').value})};
  $('editor').onsubmit=e=>{e.preventDefault();let v=val();if(!x&&!v.title)return;
  if(items.some(z=>z!==old&&z.id===id&&v.day===z.day&&z.time===v.time&&id!=='own')){$('warning').hidden=false;$('warning').textContent='Already saved for that day and time. Choose another time.';return}
- if(!old&&items.length>=1000){$('warning').hidden=false;$('warning').textContent='This plan has reached 1,000 stops.';return}if(old)items[items.indexOf(old)]=v;else items.push(v);$('modal').close();persist();toast('Added for '+date(v.day)+' <a href="#itinerary">My itinerary</a>')};
- if(!info&&!old&&x)$('daypick').focus({preventScroll:true})
+ if(!old&&items.length>=1000){$('warning').hidden=false;$('warning').textContent='This plan has reached 1,000 stops.';return}if(old)items[items.indexOf(old)]=v;else items.push(v);$('modal').close();persist();toast((old?'Updated for ':'Added for ')+date(v.day)+' <a href="#itinerary">My itinerary</a>')};
+ if(!info&&x){$('daypick').focus({preventScroll:true});$('editor').scrollIntoView({block:'nearest'})}
 }
 const sample=[
  [0,'1-3','14:45','If lunch service is still open after boarding and muster.'],[0,'1-6',''],[1,'3-2','09:30','Tentative. Check public session hours.'],[1,'3-0','10:45','Confirm slide hours.'],[1,'1-3','12:30'],[1,'3-8','14:00','Check open play times.'],[1,'1-6',''],[1,'4-0','','Evening if scheduled. Check Studio B times.'],[2,'1-0','09:00'],[2,'2-6','12:45','Proposed pickup only. Confirm ship time and return by 4 PM.'],[2,'1-6',''],[3,'1-0','08:00'],[3,'2-9','12:30','Confirm meeting point and book separately.'],[3,'1-6',''],[4,'1-1','08:30'],[4,'3-11','','Check open skating hours.'],[4,'3-5','14:30'],[4,'1-6',''],[4,'4-1','','Evening if scheduled.'],[5,'1-0','','Check departure breakfast hours.']
@@ -640,7 +732,7 @@ let undo=null;
 function jump(d){if(plannerView!=='agenda'){plannerView='agenda';if(location.hash==='#itinerary')render()}if(location.hash!=='#itinerary'){focusDay=d;location.hash='itinerary'}else $('day'+d).scrollIntoView()}
 document.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return;let a=b.dataset;
- if('tab'in a){section=+a.tab;category='All';if(location.hash==='#itinerary')location.hash='explore';else render()}
+ if('tab'in a){section=+a.tab;filter=0;category='All';if(location.hash==='#itinerary')location.hash='explore';else render()}
  if('planner'in a)location.hash='itinerary';
  if('facts'in a)$('facts').click();
  if(a.mode){plannerView=a.mode;render()}
@@ -648,6 +740,11 @@ document.addEventListener('click',e=>{
  if('agenda'in a)jump(+a.agenda);
  if('filter'in a){filter=+a.filter;browse()}
  if('day'in a)jump(+a.day);
+ if(a.reserve){
+ const p=Object.values(pages).flat().find(o=>o.path===a.reserve);
+ if(p){if(booking)window.open(reserveURL(p),'_blank','noopener,noreferrer');else configureRoyal(p)}
+ return
+ }
  if(a.info||a.add)edit(a.info||a.add,null,null,!!a.info);
  if(a.edit){let v=items.find(x=>x.uid===a.edit);edit(v.id,v)}
  if(a.del){undo=items.slice();items=items.filter(x=>x.uid!==a.del);persist();toast('Removed <button data-undo>Undo</button>')}
@@ -725,39 +822,66 @@ function calendarPage(){
 let booking='',requested=null;
 const isBooking=n=>/^[0-9]{6,10}$/.test(n);
 
-function destination(p,num=booking){
- if(p.url)return p.url;
- if(!isBooking(num))return '';
- return rcRoot+'account/cruise-planner/category/'+p.path+'?sailDate=20270118&bookingId='+num+'&shipCode=LB';
+// Public product links use the guest URLs shown by Royal for this sailing.
+// Only the optional reservation action uses the guest's number.
+function destination(p){
+ if(p.path)return rcRoot+'account/cruise-planner/category/'+p.path+'?bookingId=anonymous&sailDate=20270118&shipCode=LB';
+ return p.url
 }
+function reserveURL(p){
+ if(!p?.path||!isBooking(booking))return '';
+ return rcRoot+'account/cruise-planner/category/'+p.path+'?bookingId='+booking+'&shipCode=LB&sailDate=20270118'
+}
+const notices={
+ '2-0':'This is a self-guided port day. No official activity page verified.',
+ '2-2':'No official page verified for this self-guided walk. The museum has a separate admission page.',
+ '4-0':'No official page verified for Boots and Blades. Check the Royal app for the show and its schedule.'
+};
+const partials={
+ '1-16':'No separate official page verified for the Ice Cream Parlour.',
+ '3-12':'No dedicated official page verified for the jogging track.',
+ '4-6':'No dedicated official page verified for trivia.',
+ '5-4':'No separate official page verified for housekeeping or scenic views.'
+};
+const operatorIds=new Set(['2-1','2-3','2-4','2-6','2-7']);
+const crossIcon='<svg class="outIcon" aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3h6v6M17 3l-9 9M8 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/></svg>';
 function primaryFor(id,v){
+ if(notices[id])return null;
  const a=pages[id]||[];
  if(id==='3-7'&&v&&[0,2,3].includes(v.day))return a[1];
  return a[0]
 }
 function jumpLink(p,label){
  if(!p)return '';
- const url=p.url||'';
- return '<a class="direct" '+(p.path?'data-royal="'+esc(p.path)+'" ':'')+'href="'+esc(url||'#royal-links')+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc((label||'View')+' · '+p.title)+'">'+esc(label||p.title)+'</a>'
+ return '<a class="direct" href="'+esc(destination(p))+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc((label||p.title)+(label&&label!==p.title?' · '+p.title:'')+' (opens in new tab)')+'">'+esc(label||p.title)+crossIcon+'</a>'
 }
 function mainLink(x,v){
- let p=primaryFor(x.id,v);if(!p)return '';
- return jumpLink(p,p.path?'View on Royal':x.id==='4-0'?'Watch preview':x.id==='2-2'?'Walking route':x.id==='2-0'?'Deck plans':x.id==='1-7'?'Premium menu':x.i===2?'View tour':x.i===1?'View dining':x.i===5?'View details':'View activity')
+ const p=primaryFor(x.id,v);
+ if(notices[x.id])return '<span class="missing">Official page unverified</span>';
+ if(!p)return '';
+ const groupLabels={'1-7':'Premium menu (PDF)','1-16':'Cupcake Cupboard','1-18':'Included drinks guide','1-19':'Beverage guide','1-25':'Compare packages','3-3':'Group lesson','3-4':'Pools','3-7':p.title,'3-8':'Sports court','3-12':'Table tennis','3-13':'Three-class pass','4-3':'Guest entertainers','4-4':'Piano sing-alongs','4-5':'Silent party','4-6':'Karaoke','5-4':'Staterooms','5-5':'Vitality Spa','5-6':'Insider’s tour','5-7':'Adventure Ocean','5-8':'Babies and tots','5-9':'Insider’s tour'};
+ return jumpLink(p,groupLabels[x.id]||(operatorIds.has(x.id)?'Tour provider':x.i===2?'Tour on Royal':'Royal Caribbean'))
 }
-function activityLinks(x){
- const a=pages[x.id]||[];
- return '<div class="destinations">'+a.map(p=>jumpLink(p,(p.path?'Royal · ':'')+p.title)).join('')+'</div>'+
- (a.some(p=>p.path)?'<small class="hint">Sign in to Royal Caribbean in this browser. If Royal asks you to sign in, reopen the link afterward.</small>':'')+
- (credits[x.pic]?'<div class="credit">'+link(credits[x.pic],'Photo credit')+'</div>':'')
+function activityLinks(x,v){
+ const a=pages[x.id]||[],p=primaryFor(x.id,v),msg=notices[x.id]||partials[x.id];
+ const official=p?[p,...a.filter(o=>o!==p)]:[];
+ const related=notices[x.id]?a:[];
+ const products=official.filter(o=>o.path);
+ const title=operatorIds.has(x.id)?'Independent tour provider':'Royal Caribbean';
+ const block=arr=>'<div class="destinations">'+arr.map(o=>jumpLink(o)).join('')+'</div>';
+ let html='<div class="resources">';
+ if(msg)html+='<div class="partial">'+esc(msg)+'</div>';
+ if(official.length)html+='<div class="heading">'+title+'</div>'+block(official.slice(0,3));
+ if(official.length>3)html+='<details><summary>More official links ('+(official.length-3)+')</summary>'+block(official.slice(3))+'</details>';
+ if(related.length)html+='<div class="heading">Related information only</div>'+block(related);
+ if(products.length)html+='<details><summary>Use a reservation to book</summary><small>Explore above without a number. To open your own booking, sign in to Royal Caribbean and use a product below. Adding to this plan does not reserve anything.</small>'+products.map(o=>'<button type="button" data-reserve="'+esc(o.path)+'" class="reserve">'+esc(o.title)+crossIcon+'</button>').join('')+'</details>';
+ return html+'</div>'
 }
-function refreshLinks(){
- $('connect').textContent=booking?'Manage Royal links':'Set up Royal links';
-
-}
+function refreshLinks(){$('connect').textContent=booking?'Manage reservation link':'Optional booking setup'}
 function configureRoyal(p=null){
  requested=p;
- $('connectTitle').textContent=p?'Open '+p.title:'Royal Caribbean links';
- $('statusNumber').textContent=booking?'Reservation ending in '+booking.slice(-3)+' is linked. Enter a number to replace it.':'Enter your reservation number for this visit to open products for January 18, 2027.';
+ $('connectTitle').textContent=p?'Open '+p.title:'Optional booking setup';
+ $('statusNumber').textContent=booking?'Reservation ending in '+booking.slice(-3)+' is linked. Enter a number to replace it.':'You can browse without a number. Enter one only to open a reservation on Royal Caribbean.';
  $('reservation').value='';
  $('forget').hidden=!booking;
  $('continue').textContent=p?'Open on Royal Caribbean':'Use for this visit';
@@ -776,19 +900,8 @@ $('linkForm').onsubmit=e=>{
  booking=num;
 
  $('reservation').value='';refreshLinks();$('connectBox').close();
- if(requested)window.open(destination(requested),'_blank','noopener,noreferrer')
+ if(requested)window.open(reserveURL(requested),'_blank','noopener,noreferrer')
 };
-function intercept(e){
- const a=e.target.closest('a[data-royal]');if(!a)return;
- const p=Object.values(pages).flat().find(o=>o.path===a.dataset.royal);
- if(p){e.preventDefault();if(booking)window.open(destination(p),'_blank','noopener,noreferrer');else configureRoyal(p)}
-}
-document.addEventListener('click',intercept,true);
-document.addEventListener('auxclick',intercept,true);
-
-
-
-function pagesForPDF(v){return pages[v.id]?.find(o=>o.url)}
 $('connectBox').addEventListener('close',()=>{$('reservation').value='';requested=null});
 window.addEventListener('pagehide',()=>{booking='';$('reservation').value='';refreshLinks()});
 
